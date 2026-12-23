@@ -211,13 +211,7 @@ func (sg *stmtGetter) Get(file string, line int) (string, error) {
 		// Go < v1.9 reports the line where the statements ends, not the line
 		// where it begins.
 		if line == pos || line == end {
-			var buf bytes.Buffer
-			// TODO: include possible comment after the statement.
-			sg.config.Fprint(&buf, sg.fset, &printer.CommentedNode{
-				Node:     n,
-				Comments: f.Comments,
-			})
-			stmt = elideInlineFuncs(buf.String())
+			stmt = sg.print(n, f.Comments)
 			return false
 		}
 		return pos < line && line <= end
@@ -225,28 +219,45 @@ func (sg *stmtGetter) Get(file string, line int) (string, error) {
 	return stmt, nil
 }
 
-// elideInlineFuncs shortens a printed statement when it contains a multi-line
-// function literal, such as a closure passed directly to a helper. Without
-// this, the stack trace dumps the entire body of the closure, which can be
-// hundreds of lines long and hides the actual call site.
-func elideInlineFuncs(stmt string) string {
-	if !strings.Contains(stmt, "func(") {
-		return stmt
-	}
-	lines := strings.Split(stmt, "\n")
-	if len(lines) <= 2 {
-		return stmt
-	}
-	for i, line := range lines {
-		if j := strings.Index(line, "func("); j >= 0 {
-			// Keep the call up to the function literal, then mark the
-			// elided body and the rest of the statement.
-			lines = lines[:i+1]
-			lines[i] = line[:j] + "func(...) { ... })"
-			return strings.Join(lines, "\n")
+// print returns the source of the given node. The bodies of multi-line function
+// literals are elided, as otherwise the stack trace includes the whole closure
+// passed to a helper, hiding the actual call site.
+func (sg *stmtGetter) print(n ast.Node, comments []*ast.CommentGroup) string {
+	bodies := make(map[*ast.FuncLit]*ast.BlockStmt)
+	ast.Inspect(n, func(n ast.Node) bool {
+		lit, ok := n.(*ast.FuncLit)
+		if !ok || sg.fset.Position(lit.Body.Lbrace).Line == sg.fset.Position(lit.Body.Rbrace).Line {
+			return true
 		}
+		bodies[lit] = lit.Body
+		return false
+	})
+	for lit, body := range bodies {
+		end := body.Rbrace
+		lit.Body = &ast.BlockStmt{
+			Lbrace: end,
+			List:   []ast.Stmt{&ast.ExprStmt{X: &ast.Ident{NamePos: end, Name: "..."}}},
+			Rbrace: end,
+		}
+		var kept []*ast.CommentGroup
+		for _, c := range comments {
+			if c.Pos() < body.Lbrace || c.Pos() > body.Rbrace {
+				kept = append(kept, c)
+			}
+		}
+		comments = kept
 	}
-	return stmt
+	var buf bytes.Buffer
+	// TODO: include possible comment after the statement.
+	sg.config.Fprint(&buf, sg.fset, &printer.CommentedNode{
+		Node:     n,
+		Comments: comments,
+	})
+	// The syntax tree is cached, so put the bodies back.
+	for lit, body := range bodies {
+		lit.Body = body
+	}
+	return buf.String()
 }
 
 // prefixf formats the given string with the given args. It also inserts the
