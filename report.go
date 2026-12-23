@@ -211,18 +211,53 @@ func (sg *stmtGetter) Get(file string, line int) (string, error) {
 		// Go < v1.9 reports the line where the statements ends, not the line
 		// where it begins.
 		if line == pos || line == end {
-			var buf bytes.Buffer
-			// TODO: include possible comment after the statement.
-			sg.config.Fprint(&buf, sg.fset, &printer.CommentedNode{
-				Node:     n,
-				Comments: f.Comments,
-			})
-			stmt = buf.String()
+			stmt = sg.print(n, f.Comments)
 			return false
 		}
 		return pos < line && line <= end
 	})
 	return stmt, nil
+}
+
+// print returns the source of the given node. The bodies of multi-line function
+// literals are elided, as otherwise the stack trace includes the whole closure
+// passed to a helper, hiding the actual call site.
+func (sg *stmtGetter) print(n ast.Node, comments []*ast.CommentGroup) string {
+	bodies := make(map[*ast.FuncLit]*ast.BlockStmt)
+	ast.Inspect(n, func(n ast.Node) bool {
+		lit, ok := n.(*ast.FuncLit)
+		if !ok || sg.fset.Position(lit.Body.Lbrace).Line == sg.fset.Position(lit.Body.Rbrace).Line {
+			return true
+		}
+		bodies[lit] = lit.Body
+		return false
+	})
+	for lit, body := range bodies {
+		end := body.Rbrace
+		lit.Body = &ast.BlockStmt{
+			Lbrace: end,
+			List:   []ast.Stmt{&ast.ExprStmt{X: &ast.Ident{NamePos: end, Name: "..."}}},
+			Rbrace: end,
+		}
+		var kept []*ast.CommentGroup
+		for _, c := range comments {
+			if c.Pos() < body.Lbrace || c.Pos() > body.Rbrace {
+				kept = append(kept, c)
+			}
+		}
+		comments = kept
+	}
+	var buf bytes.Buffer
+	// TODO: include possible comment after the statement.
+	sg.config.Fprint(&buf, sg.fset, &printer.CommentedNode{
+		Node:     n,
+		Comments: comments,
+	})
+	// The syntax tree is cached, so put the bodies back.
+	for lit, body := range bodies {
+		lit.Body = body
+	}
+	return buf.String()
 }
 
 // prefixf formats the given string with the given args. It also inserts the
