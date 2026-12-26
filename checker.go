@@ -533,10 +533,40 @@ func (c *notChecker) Check(got interface{}, args []interface{}, note func(key st
 	if err != nil {
 		return nil
 	}
-	if c.Checker == IsNil {
+	switch checker := c.Checker.(type) {
+	case *isNilChecker:
 		return errors.New("got nil value but want non-nil")
+	case *boolChecker:
+		return fmt.Errorf("got %v but want %v", checker.want, !checker.want)
+	case *equalsChecker, *cmpEqualsChecker:
+		return errors.New("values are equal but should differ")
+	case *codecEqualChecker:
+		return errors.New("decoded values are equal but should differ")
+	case *matchesChecker:
+		return errors.New("value unexpectedly matches regexp")
+	case *errorMatchesChecker:
+		return errors.New("error unexpectedly matches regexp")
+	case *panicMatchesChecker:
+		return errors.New("panic value unexpectedly matches regexp")
+	case *hasLenChecker:
+		return errors.New("value has the excluded length")
+	case *implementsChecker:
+		return errors.New("value unexpectedly implements interface")
+	case *satisfiesChecker:
+		return errors.New("value unexpectedly satisfies predicate function")
+	case *containsChecker:
+		return errors.New("container unexpectedly contains value")
+	case *anyChecker:
+		return errors.New("found an unexpected matching element")
+	case *allChecker:
+		return errors.New("all elements match but expected a mismatch")
+	case *errorAsChecker:
+		return errors.New("error unexpectedly matches target type")
+	case *errorIsChecker:
+		return errors.New("error unexpectedly matches target")
+	default:
+		return errors.New("unexpected success")
 	}
-	return errors.New("unexpected success")
 }
 
 // Contains is a checker that checks that a map, slice, array
