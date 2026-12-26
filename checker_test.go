@@ -79,7 +79,7 @@ var checkerTests = []struct {
 	args:    []interface{}{42},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   int(42)
 want:
@@ -118,7 +118,7 @@ want:
 	args:    []interface{}{"a\nmultiline\nstring"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   "a\nmultiline\nstring"
 want:
@@ -200,7 +200,7 @@ want:
 	args:    []interface{}{nil},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   nil
 want:
@@ -409,7 +409,7 @@ want args:
 	args:    []interface{}{cmpEqualsGot},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   struct { Strings []interface {}; Ints []int }{
       Strings: {
@@ -531,7 +531,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   []int{1, 2, 3}
 want:
@@ -590,7 +590,7 @@ error:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   struct { answer int }{answer:42}
 want:
@@ -605,7 +605,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   s"2012-03-28 00:00:00 +0000 UTC"
 want:
@@ -769,7 +769,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   []string{"these", "are", "the", "voyages"}
 want:
@@ -784,7 +784,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   []int{1, 2, 3}
 want:
@@ -805,7 +805,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   []struct { Strings []interface {}; Ints []int }{
       {
@@ -872,7 +872,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   struct { Nums []int }{
       Nums: {1, 2, 3, 4},
@@ -950,7 +950,7 @@ want args:
 	args:    []interface{}{"exterminate"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   "exterminate"
 regexp:
@@ -963,7 +963,7 @@ regexp:
 	args:    []interface{}{"these are the .*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   "these are the voyages"
 regexp:
@@ -976,7 +976,7 @@ regexp:
 	args:    []interface{}{regexp.MustCompile("resistance is (futile|useful)")},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   s"resistance is futile"
 regexp:
@@ -1002,7 +1002,7 @@ regexp:
 	args:    []interface{}{regexp.MustCompile(`line \d\nline \d`)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   s"line 1\nline 2"
 regexp:
@@ -1015,7 +1015,7 @@ regexp:
 	args:    []interface{}{"resistance is (futile|useful)"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   s"resistance is futile"
 regexp:
@@ -1067,7 +1067,7 @@ regexp:
 	args:    []interface{}{"bad wolf|end of the .*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly matches regexp
 got value:
   "end of the universe"
 regexp:
@@ -1173,7 +1173,7 @@ want args:
 	args:    []interface{}{"bad wolf"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches regexp
 got error:
   bad wolf
     file:line
@@ -1187,7 +1187,7 @@ regexp:
 	args:    []interface{}{"bad .*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches regexp
 got error:
   bad wolf
     file:line
@@ -1229,7 +1229,7 @@ regexp:
 	args:    []interface{}{"bad wolf|end of the universe"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches regexp
 got error:
   bad wolf
     file:line
@@ -1349,7 +1349,7 @@ want args:
 	args:    []interface{}{regexp.MustCompile("bad (wolf|dog)")},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches regexp
 got error:
   bad wolf
     file:line
@@ -1363,7 +1363,7 @@ regexp:
 	args:    []interface{}{regexp.MustCompile(`bad (wolf|dog)\nfaulty (logic|statement)`)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches regexp
 got error:
   bad wolf
   faulty logic
@@ -1392,7 +1392,7 @@ regexp:
 	args:    []interface{}{"error: bad wolf"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "error: bad wolf"
 function:
@@ -1407,7 +1407,7 @@ regexp:
 	args:    []interface{}{"error: .*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "error: bad wolf"
 function:
@@ -1452,7 +1452,7 @@ regexp:
 	args:    []interface{}{"bad wolf|end of the universe"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "bad wolf"
 function:
@@ -1509,7 +1509,7 @@ regexp:
 	args:    []interface{}{regexp.MustCompile("error: bad (wolf|dog)")},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "error: bad wolf"
 function:
@@ -1524,7 +1524,7 @@ regexp:
 	args:    []interface{}{regexp.MustCompile(`error: bad (wolf|dog)\nfaulty (logic|statement)`)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "error: bad wolf\nfaulty logic"
 function:
@@ -1588,7 +1588,7 @@ function:
 	args:    []interface{}{".*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  panic value unexpectedly matches regexp
 panic value:
   "error: bad wolf"
 function:
@@ -1779,7 +1779,7 @@ got:
 	args:    []interface{}{4},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value has the excluded length
 len(got):
   int(4)
 got:
@@ -1794,7 +1794,7 @@ want length:
 	args:    []interface{}{2},
 	expectedNegateFailure: fmt.Sprintf(`
 error:
-  unexpected success
+  value has the excluded length
 len(got):
   int(2)
 got:
@@ -1809,7 +1809,7 @@ want length:
 	args:    []interface{}{1},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value has the excluded length
 len(got):
   int(1)
 got:
@@ -1824,7 +1824,7 @@ want length:
 	args:    []interface{}{0},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value has the excluded length
 len(got):
   int(0)
 got:
@@ -1839,7 +1839,7 @@ want length:
 	args:    []interface{}{21},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value has the excluded length
 len(got):
   int(21)
 got:
@@ -2005,7 +2005,7 @@ want args:
 	args:    []interface{}{(*error)(nil)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly implements interface
 got:
   bad wolf
     file:line
@@ -2108,7 +2108,7 @@ want pointer type:
 	args:    []interface{}{qt.IsBadCheck},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly satisfies predicate function
 arg:
   e"bad check: bad wolf"
 predicate function:
@@ -2123,7 +2123,7 @@ predicate function:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly satisfies predicate function
 arg:
   int(42)
 predicate function:
@@ -2138,7 +2138,7 @@ predicate function:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  value unexpectedly satisfies predicate function
 arg:
   nil
 predicate function:
@@ -2374,7 +2374,7 @@ want args:
 	got:     true,
 	expectedNegateFailure: `
 error:
-  unexpected success
+  got true but want false
 got:
   bool(true)
 `,
@@ -2394,7 +2394,7 @@ got:
 	got:     boolean(true),
 	expectedNegateFailure: `
 error:
-  unexpected success
+  got true but want false
 got:
   quicktest_test.boolean(true)
 `,
@@ -2446,7 +2446,7 @@ value:
 	got:     false,
 	expectedNegateFailure: `
 error:
-  unexpected success
+  got false but want true
 got:
   bool(false)
 `,
@@ -2466,7 +2466,7 @@ got:
 	got:     boolean(false),
 	expectedNegateFailure: `
 error:
-  unexpected success
+  got false but want true
 got:
   quicktest_test.boolean(false)
 `,
@@ -2529,7 +2529,7 @@ got:
 	args:    []interface{}{42},
 	expectedCheckFailure: `
 error:
-  unexpected success
+  values are equal but should differ
 got:
   int(42)
 want:
@@ -2593,7 +2593,7 @@ want args:
 	args:    []interface{}{"world"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  container unexpectedly contains value
 container:
   "hello, world"
 want:
@@ -2619,7 +2619,7 @@ want:
 	args:    []interface{}{"a"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  container unexpectedly contains value
 container:
   []string{"a", "b", "c"}
 want:
@@ -2635,7 +2635,7 @@ want:
 	args: []interface{}{"d"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  container unexpectedly contains value
 container:
   map[string]string{"a":"d"}
 want:
@@ -2661,7 +2661,7 @@ error:
 	args:    []interface{}{"a"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  all elements match but expected a mismatch
 container:
   []string{"a", "a"}
 want:
@@ -2674,7 +2674,7 @@ want:
 	args:    []interface{}{".*e.*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  all elements match but expected a mismatch
 container:
   []string{"red", "blue", "green"}
 regexp:
@@ -2687,7 +2687,7 @@ regexp:
 	args:    []interface{}{".*e.*"},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  all elements match but expected a mismatch
 container:
   [][]string{
       {"hello", "goodbye"},
@@ -2803,6 +2803,29 @@ first mismatched element:
   "black"
 `,
 }, {
+	about:   "Any with matching element",
+	checker: qt.Any(qt.Equals),
+	got:     []int{5},
+	args:    []interface{}{5},
+	expectedNegateFailure: `
+error:
+  found an unexpected matching element
+container:
+  []int{5}
+want:
+  int(5)
+`,
+}, {
+	about:   "Not with a custom checker",
+	checker: &testingChecker{argNames: []string{"got"}},
+	got:     42,
+	expectedNegateFailure: `
+error:
+  unexpected success
+got:
+  int(42)
+`,
+}, {
 	about:   "Any with non-container",
 	checker: qt.Any(qt.Equals),
 	got:     5,
@@ -2873,7 +2896,7 @@ error:
 	},
 	expectedNegateFailure: tilde2bq(`
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   ~{"First": 47.11}~
 want:
@@ -2896,7 +2919,7 @@ want:
 	},
 	expectedNegateFailure: tilde2bq(`
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   ~{"First": 47.11, "Last": [{"First": "Hello", "Second": 42}]}~
 want:
@@ -2929,7 +2952,7 @@ want:
 	},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   "{\"First\": 47.11, \"Last\": [{\"First\": \"Hello\", \"Second\": 42},\n\t\t\t{\"First\": \"World\", \"Third\": {\"F\": false}}]}"
 want:
@@ -3007,7 +3030,7 @@ error:
 	args:    []interface{}{nil},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   []uint8("null")
 want:
@@ -3020,7 +3043,7 @@ want:
 	args:    []interface{}{json.RawMessage("null")},
 	expectedNegateFailure: fmt.Sprintf(`
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   []uint8("null")
 want:
@@ -3066,7 +3089,7 @@ error:
 	args: []interface{}{[]string{"a", "c", "z", "b"}},
 	expectedNegateFailure: tilde2bq(`
 error:
-  unexpected success
+  decoded values are equal but should differ
 got:
   ~["b", "z", "c", "a"]~
 want:

@@ -46,7 +46,7 @@ var errorCheckerTests = []struct {
 	args:    []interface{}{new(*errTarget)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches target type
 got:
   e"ptr: target"
 as:
@@ -59,7 +59,7 @@ as:
 	args:    []interface{}{new(*errTarget)},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches target type
 got:
   e"wrapped: ptr: target"
 as:
@@ -141,7 +141,7 @@ error:
 	args:    []interface{}{nil},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches target
 got:
   nil
 want:
@@ -167,7 +167,7 @@ want:
 	args:    []interface{}{targetErr},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches target
 got:
   e"ptr: target"
 want:
@@ -180,7 +180,7 @@ want:
 	args:    []interface{}{targetErr},
 	expectedNegateFailure: `
 error:
-  unexpected success
+  error unexpectedly matches target
 got:
   e"wrapped: ptr: target"
 want:
